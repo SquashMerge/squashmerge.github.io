@@ -1,0 +1,22 @@
+@font-face { font-family: Inter; src: url('/assets/inter.woff2') format('woff2'); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: Manrope; src: url('/assets/manrope.woff2') format('woff2'); font-weight: 200 800; font-display: swap; }
+@font-face { font-family: 'JetBrains Mono'; src: url('/assets/jetbrains-mono.woff2') format('woff2'); font-weight: 400; font-display: swap; }
+:root {
+  color-scheme: dark;
+  --ink: #0B0C10; --surface: #14151D; --raised: #1D1E2A; --line: #343644; --control: #777A8E;
+  --white: #F7F7FB; --muted: #B8BAC8; --gold: #FFC20A; --amber: #FFAA10; --lavender: #ABA5FF;
+  --purple: #7770DC; --green: #57D6A0; --artwork-bg: #000;
+  --heading: Manrope, system-ui, sans-serif; --body: Inter, system-ui, sans-serif; --mono: 'JetBrains Mono', ui-monospace, monospace;
+  --space-1: 4px; --space-2: 8px; --space-3: 12px; --space-4: 16px;
+  --space-5: 24px; --space-6: 32px; --space-7: 48px; --space-8: 64px;
+  --type-meta: 400 12px/18px var(--body);
+  --type-label: 650 14px/20px var(--body);
+  --type-copy: 400 16px/24px var(--body);
+  --type-display: clamp(56px, 6vw, 88px);
+  --type-section: clamp(32px, 3.25vw, 48px);
+  --type-card: 24px;
+  --radius-card: 12px; --radius-control: 8px;
+  --container: 1184px; --gutter: var(--space-7);
+  --panel-pad: var(--space-5); --grid-gap: var(--space-4);
+  --control-height: 44px; --product-mark: 32px; --action-icon: 16px;
+}

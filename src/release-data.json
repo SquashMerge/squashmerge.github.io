@@ -1,0 +1,41 @@
+{
+  "combine": null,
+  "trellis": {
+    "version": "v0.2.4",
+    "url": "https://github.com/SquashMerge/trellis/releases/tag/v0.2.4",
+    "downloads": [
+      {
+        "label": "macOS · Apple silicon",
+        "url": "https://github.com/SquashMerge/trellis/releases/download/v0.2.4/trellis-0.2.4-aarch64-apple-darwin.tar.gz"
+      },
+      {
+        "label": "Linux · ARM64",
+        "url": "https://github.com/SquashMerge/trellis/releases/download/v0.2.4/trellis-0.2.4-aarch64-unknown-linux-gnu.tar.gz"
+      },
+      {
+        "label": "Linux · x86-64",
+        "url": "https://github.com/SquashMerge/trellis/releases/download/v0.2.4/trellis-0.2.4-x86_64-unknown-linux-gnu.tar.gz"
+      }
+    ]
+  },
+  "glasshouse": null,
+  "mimir": {
+    "version": "0.9.11",
+    "url": "https://pypi.org/project/mimir-agent/0.9.11/",
+    "channel": "stable",
+    "preview": {
+      "version": "1.0.0rc28",
+      "url": "https://pypi.org/project/mimir-agent/1.0.0rc28/"
+    }
+  },
+  "codex": {
+    "version": "0.1.0",
+    "url": "https://pypi.org/project/langchain-codex-plus/0.1.0/",
+    "channel": "stable"
+  },
+  "claude": {
+    "version": "0.1.5",
+    "url": "https://pypi.org/project/langchain-claude-code-mimir/0.1.5/",
+    "channel": "stable"
+  }
+}

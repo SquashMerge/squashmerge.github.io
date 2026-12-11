@@ -1,0 +1,29 @@
+{
+  "name": "squashmerge-website",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "engines": { "node": ">=22.12 <23" },
+  "scripts": {
+    "dev": "vite",
+    "catalog:refresh": "node scripts/catalog.mjs",
+    "typecheck": "tsc --noEmit",
+    "build": "vite build && vite build --ssr src/prerender.tsx --outDir .render && node .render/prerender.js",
+    "test": "node --test tests/*.test.mjs",
+    "test:e2e": "playwright test"
+  },
+  "overrides": { "playwright-core": "1.61.1" },
+  "dependencies": {
+    "react": "19.2.9",
+    "react-dom": "19.2.9"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
+    "@playwright/test": "1.61.1",
+    "@types/node": "22.19.15",
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
+    "typescript": "5.9.3",
+    "vite": "7.3.8"
+  }
+}

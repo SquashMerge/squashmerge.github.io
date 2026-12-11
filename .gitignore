@@ -1,0 +1,7 @@
+node_modules/
+dist/
+.render/
+playwright-report/
+test-results/
+*.tmp
+.env*
