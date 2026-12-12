@@ -83,3 +83,31 @@ test('unknown URLs do not serve a client-side app fallback', async ({ request })
   const response = await request.get('/not-a-page/');
   expect(response.status()).toBe(404);
 });
+
+test('the Combine mark keeps four open nodes at its catalog sizes', async ({ page }) => {
+  for (const [viewport, size] of [[390, 28], [1440, 32]]) {
+    await page.setViewportSize({ width: viewport, height: 900 });
+    for (const route of ['/', '/downloads/']) {
+      await page.goto(route);
+      const mark = page.locator('img[src="/assets/combine.svg"]');
+      await expect(mark).toBeVisible();
+      const result = await mark.evaluate(async (element: HTMLImageElement, size) => {
+        await element.decode();
+        const canvas = document.createElement('canvas');
+        canvas.width = canvas.height = size;
+        const ctx = canvas.getContext('2d')!;
+        ctx.drawImage(element, 0, 0, size, size);
+        const alpha = (x: number, y: number) => ctx.getImageData(Math.floor(x * size / 32), Math.floor(y * size / 32), 1, 1).data[3];
+        const { width, height } = element.getBoundingClientRect();
+        return {
+          width, height,
+          holes: [alpha(7, 9), alpha(7, 17), alpha(25, 9), alpha(25, 17)],
+          ringEdges: [alpha(7, 7), alpha(7, 15), alpha(25, 7), alpha(25, 15)],
+        };
+      }, size);
+      expect([result.width, result.height]).toEqual([size, size]);
+      expect(result.holes).toEqual([0, 0, 0, 0]);
+      expect(result.ringEdges.every((edge) => edge > 128)).toBe(true);
+    }
+  }
+});
