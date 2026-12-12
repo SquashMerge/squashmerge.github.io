@@ -14,6 +14,13 @@ for (const route of ['/', '/downloads/', '/privacy/', '/terms/', '/404.html']) {
       const response = await page.goto(route);
       expect(response?.status()).toBe(200);
       const footer = page.getByRole('contentinfo');
+      await expect(footer.getByRole('link')).toHaveText(docs.map(({ title }) => title));
+      if (route !== '/404.html') {
+        const header = page.getByRole('banner');
+        await expect(header.getByRole('link', { name: 'SquashMerge home' })).toHaveAttribute('href', '/');
+        await expect(header.getByRole('link', { name: 'Downloads' })).toHaveAttribute('href', '/downloads/');
+        await expect(header.getByRole('link', { name: 'GitHub' })).toHaveAttribute('href', 'https://github.com/SquashMerge');
+      }
       for (const { path, title } of docs) {
         const link = footer.getByRole('link', { name: title, exact: true });
         await expect(link).toHaveAttribute('href', path);

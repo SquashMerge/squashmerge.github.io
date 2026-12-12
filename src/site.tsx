@@ -34,11 +34,9 @@ function Header({ page }: { page: Page }) {
 
 function Footer({ page }: { page: Page }) {
   return <footer className="site-footer"><div className="container footbar">
-    <a className="footer-name" href="/">SquashMerge</a>
-    <nav className="footer-links" aria-label="Footer">
-      <a href="/downloads/" aria-current={page === 'downloads' ? 'page' : undefined}>Downloads</a>
+    <span className="footer-name">SquashMerge</span>
+    <nav className="footer-links" aria-label="Legal">
       {legalLinks.map((link) => <a key={link.page} href={link.href} aria-current={page === link.page ? 'page' : undefined}>{link.title}</a>)}
-      <a href={github}>GitHub <Icon type="external" size={14} /></a>
     </nav>
   </div></footer>;
 }
