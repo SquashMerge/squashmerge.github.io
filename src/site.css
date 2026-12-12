@@ -15,16 +15,17 @@ h1, h2, h3 { font-family: var(--heading); font-weight: 800; }
 .site-header { border-bottom: 1px solid var(--line); }
 .topbar, .footbar { display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); }
 .topbar { min-height: 72px; }
-.brand-link, .top-nav, .top-nav a, .footbar div, .footbar div a { display: inline-flex; align-items: center; }
+.brand-link, .top-nav, .top-nav a, .footer-links, .footer-links a { display: inline-flex; align-items: center; }
 .brand-link { min-height: var(--control-height); gap: var(--space-3); font: 800 20px/24px var(--heading); letter-spacing: -.04em; }
 .brand-link img { flex-shrink: 0; border-radius: var(--radius-control); }
-.top-nav, .footbar div { gap: var(--space-6); }
-.top-nav a, .footbar div a { gap: var(--space-1); min-height: var(--control-height); font: var(--type-label); color: var(--muted); }
-.top-nav a:hover, .top-nav a[aria-current], .footbar a:hover { color: var(--white); }
+.top-nav, .footer-links { gap: var(--space-6); }
+.top-nav a, .footer-links a { gap: var(--space-1); min-height: var(--control-height); font: var(--type-label); color: var(--muted); }
+.top-nav a:hover, .top-nav a[aria-current], .footbar a:hover, .footer-links a[aria-current] { color: var(--white); }
 .top-nav a:hover, .footbar a:hover { text-decoration: underline; text-underline-offset: var(--space-1); }
-.top-nav a[aria-current] { text-decoration: underline 2px var(--amber); text-underline-offset: var(--space-2); }
+.top-nav a[aria-current], .footer-links a[aria-current] { text-decoration: underline 2px var(--amber); text-underline-offset: var(--space-2); }
 .site-footer { margin-top: auto; border-top: 1px solid var(--line); }
 .footbar { min-height: 64px; color: var(--muted); }
+.footer-links { flex-wrap: wrap; }
 .footer-name { display: inline-flex; align-items: center; min-height: var(--control-height); font: 800 16px/24px var(--heading); }
 
 .eyebrow, .filter-label { font: 400 12px/18px var(--mono); letter-spacing: .08em; text-transform: uppercase; }
@@ -107,6 +108,18 @@ h1, h2, h3 { font-family: var(--heading); font-weight: 800; }
 .library-entry .sub-link { white-space: nowrap; }
 .download-note { margin-top: var(--space-4); color: var(--muted); font: var(--type-meta); }
 
+.legal { padding-block: var(--space-8); }
+.legal-document { max-width: 68ch; margin-inline: auto; overflow-wrap: anywhere; }
+.legal-heading { border-bottom: 1px solid var(--line); margin-bottom: var(--space-5); padding-bottom: var(--space-5); }
+.legal h1 { margin-block: var(--space-2); font-size: var(--type-section); line-height: 1.12; letter-spacing: -.04em; text-wrap: balance; }
+.legal h2 { font-size: 20px; line-height: 1.3; letter-spacing: -.02em; margin-bottom: var(--space-2); }
+.legal section { margin-top: var(--space-5); }
+.legal p + p { margin-top: var(--space-2); }
+.legal-document > p, .legal section p { color: var(--muted); line-height: 1.65; }
+.legal .legal-date { color: var(--muted); font: var(--type-meta); }
+.legal section a { color: var(--lavender); text-decoration: underline; text-underline-offset: var(--space-1); }
+.legal section a:hover { color: var(--white); }
+
 @media (min-width: 961px) {
   .release-grid[data-filter=all] > .release-group:not(.library-group) { display: grid; grid-row: span 3; grid-template-rows: subgrid; row-gap: 0; }
 }
@@ -121,15 +134,20 @@ h1, h2, h3 { font-family: var(--heading); font-weight: 800; }
 @media (max-width: 750px) {
   :root { --gutter: var(--space-5); --type-display: clamp(44px, 10vw, 64px); --panel-pad: var(--space-4); }
   .topbar { min-height: 64px; }
-  .top-nav, .footbar div { gap: var(--space-4); }
+  .top-nav, .footer-links { gap: var(--space-4); }
   .hero { padding-block: var(--space-7); }
 
   .downloads { padding-top: var(--space-7); }
+  .legal { padding-block: var(--space-7); }
   .hero h1 { text-wrap: initial; }
   .hero .lede { max-width: 52ch; }
 
   .library-grid { grid-template-columns: minmax(0, 1fr); }
   .library-entry + .library-entry { border-left: 0; border-top: 1px solid var(--line); }
+}
+@media (max-width: 560px) {
+  .footbar { flex-direction: column; align-items: flex-start; gap: 0; padding-block: var(--space-2); }
+  .footer-links { gap: 0 var(--space-4); }
 }
 @media (max-width: 479px) {
   :root { --gutter: var(--space-4); --type-card: 22px; --product-mark: 28px; }

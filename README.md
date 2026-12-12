@@ -1,6 +1,6 @@
 # SquashMerge website
 
-The company homepage and downloads catalog. React + Vite pre-render `/` and `/downloads/` into `dist/`. No production server or client calls to release providers. Web fonts ship with their notices in `public/assets/`; product marks are from SquashMerge's org and project branding.
+The company homepage and downloads catalog. React + Vite pre-render `/`, `/downloads/`, `/privacy/`, and `/terms/` into `dist/`. The two legal pages ship without scripts. No production server or client calls to release providers. Web fonts ship with their notices in `public/assets/`; product marks are from SquashMerge's org and project branding.
 
 ## Build and test
 
@@ -15,7 +15,7 @@ npx playwright install chromium
 npm run test:e2e
 ```
 
-Use `npm run dev` for design edits, or `python3 -m http.server 4179 --bind 127.0.0.1 --directory dist` to preview the static output. `npm run catalog:refresh` replaces `src/release-data.json` with the current catalog. Normal builds and pull-request CI use the committed snapshot so they don't depend on registry availability. Keep that fixture useful for offline development; production queries the providers afresh.
+Use `npm run dev` for home and catalog design edits. For the legal pages, run `npm run build` and then `python3 -m http.server 4179 --bind 127.0.0.1 --directory dist`; the build supplies their content without a client entry point. `npm run catalog:refresh` replaces `src/release-data.json` with the current catalog. Normal builds and pull-request CI use the committed snapshot so they don't depend on registry availability. Keep that fixture useful for offline development; production queries the providers afresh.
 
 ## Release catalog
 

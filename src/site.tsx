@@ -1,8 +1,10 @@
 import { useEffect, useState } from 'react';
 import { filters, github, products, releases } from './catalog';
 import type { Filter, Product, Release } from './catalog';
+import { LegalDocument, legalLinks } from './legal';
+import type { LegalPage } from './legal';
 
-export type Page = 'home' | 'downloads';
+export type Page = 'home' | 'downloads' | LegalPage;
 const paths = {
   arrow: 'M4 12h15m-6-6 6 6-6 6', external: 'M7 17 17 7M7 7h10v10',
   download: 'M12 3v12m-4-4 4 4 4-4M5 18v3h14v-3', chevron: 'm7 10 5 5 5-5',
@@ -23,16 +25,19 @@ function Header({ page }: { page: Page }) {
   return <header className="site-header"><div className="container topbar">
     <a className="brand-link" href="/" aria-label="SquashMerge home"><img src="/assets/squashmerge.png" width="36" height="36" alt="" /><span>SquashMerge</span></a>
     <nav aria-label="Main navigation" className="top-nav">
-      <a href={page === 'downloads' ? '/#products' : '#products'}>Products</a>
+      <a href={page === 'home' ? '#products' : '/#products'}>Products</a>
       <a href="/downloads/" aria-current={page === 'downloads' ? 'page' : undefined}>Downloads</a>
       <a href={github}>GitHub <Icon type="external" size={14} /></a>
     </nav>
   </div></header>;
 }
 
-function Footer() {
+function Footer({ page }: { page: Page }) {
   return <footer className="site-footer"><div className="container footbar">
-    <a className="footer-name" href="/">SquashMerge</a><div><a href="/downloads/">Downloads</a><a href={github}>GitHub <Icon type="external" size={14} /></a></div>
+    <span className="footer-name">SquashMerge</span>
+    <nav className="footer-links" aria-label="Legal">
+      {legalLinks.map((link) => <a key={link.page} href={link.href} aria-current={page === link.page ? 'page' : undefined}>{link.title}</a>)}
+    </nav>
   </div></footer>;
 }
 
@@ -125,5 +130,5 @@ function Downloads() {
 }
 
 export function App({ page }: { page: Page }) {
-  return <div className="site"><a className="skip-link" href="#main">Skip to content</a><Header page={page} />{page === 'downloads' ? <Downloads /> : <Home />}<Footer /></div>;
+  return <div className="site"><a className="skip-link" href="#main">Skip to content</a><Header page={page} />{page === 'downloads' ? <Downloads /> : page === 'home' ? <Home /> : <LegalDocument page={page} />}<Footer page={page} /></div>;
 }
